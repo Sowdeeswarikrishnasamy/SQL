@@ -1,0 +1,35 @@
+-- 1. Create Tables
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50),
+    fee INT
+);
+
+CREATE TABLE Enrollments (
+    enroll_id INT PRIMARY KEY,
+    student_name VARCHAR(50),
+    course_id INT,
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+-- 2. Insert Data
+INSERT INTO Courses VALUES
+(10, 'Java Full Stack', 15000),
+(20, 'SQL Bootcamp', 4000),
+(30, 'Data Science', 20000);
+
+INSERT INTO Enrollments VALUES
+(1, 'Anand', 10),
+(2, 'Sneha', 10),
+(3, 'Deepak', 20),
+(4, 'Kavya', 30),
+(5, 'Ravi', 30),
+(6, 'Pooja', 30);
+
+-- 3. Query
+SELECT c.course_name, c.fee, COUNT(e.enroll_id) AS total_students
+FROM Courses c
+INNER JOIN Enrollments e ON c.course_id = e.course_id
+WHERE c.fee > 5000
+GROUP BY c.course_name, c.fee
+ORDER BY total_students DESC;
