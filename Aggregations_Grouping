@@ -1,0 +1,22 @@
+-- 1. Create Table
+CREATE TABLE Sales (
+    sale_id INT PRIMARY KEY,
+    city VARCHAR(30),
+    amount INT,
+    sale_date DATE
+);
+
+-- 2. Insert Data
+INSERT INTO Sales VALUES
+(1, 'Chennai', 5000, '2026-10-01'),
+(2, 'Madurai', 3000, '2026-10-02'),
+(3, 'Chennai', 7000, '2026-10-03'),
+(4, 'Coimbatore', 8000, '2026-10-04'),
+(5, 'Madurai', 4000, '2026-10-05'),
+(6, 'Coimbatore', 6000, '2026-10-06');
+
+-- 3. Query
+SELECT city, SUM(amount) AS total_sales, COUNT(sale_id) AS total_orders
+FROM Sales
+GROUP BY city
+HAVING SUM(amount) > 10000;
