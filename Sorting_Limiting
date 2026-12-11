@@ -1,0 +1,23 @@
+-- 1. Create Table
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10, 2),
+    stock_qty INT
+);
+
+-- 2. Insert Data
+INSERT INTO Products VALUES
+(1, 'Laptop Pro', 'Electronics', 85000.00, 10),
+(2, 'Wireless Mouse', 'Electronics', 1200.00, 50),
+(3, 'Office Chair', 'Furniture', 15000.00, 5),
+(4, 'Smartphone X', 'Electronics', 60000.00, 15),
+(5, '4K Monitor', 'Electronics', 28000.00, 8),
+(6, 'Smartwatch', 'Electronics', 18000.00, 0);
+
+-- 3. Query (Changed LIMIT 3 to TOP 3)
+SELECT TOP 3 product_name, price 
+FROM Products 
+WHERE category = 'Electronics' AND stock_qty > 0
+ORDER BY price DESC;
